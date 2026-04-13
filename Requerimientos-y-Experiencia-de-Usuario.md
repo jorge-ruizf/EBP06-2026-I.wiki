@@ -1,5 +1,3 @@
-## 3. Requerimientos y Experiencia de Usuario
-
 # Requerimientos y Experiencia de Usuario
 
 ## 3.1 User Story Mapping
