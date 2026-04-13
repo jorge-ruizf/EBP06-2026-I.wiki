@@ -25,9 +25,9 @@ Para este sprint se contemplan las siguientes funcionalidades:
 ## Estructura de la wiki
 
 * **[[Contexto y Objetivos]]**
-* **[[Análisis del Problema]]*
+* **[[Análisis del Problema]]**
 * **[[Modelo Conceptual]]**
-* **[[Casos de Uso]]*
+* **[[Casos de Uso]]**
 * **[[Diagrama de Procesos]]**
 * **[[Requerimientos y Experiencia de Usuario]]**
 * **[[Arquitectura y Diseño Técnico]]**
