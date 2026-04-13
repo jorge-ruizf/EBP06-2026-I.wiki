@@ -56,22 +56,3 @@ Esta wiki documenta el proyecto desde su contexto inicial hasta sus decisiones d
 3. Consulta **Modelo Conceptual** y **Casos de Uso** para definir la estructura funcional.
 4. Usa **Arquitectura y Diseño Técnico** como guía para el backend.
 5. Finaliza con **Calidad, Seguridad y Gestión** para completar la documentación del proyecto.
-
----
-
-# _Sidebar
-
-* [[Home](https://chatgpt.com/c/Home)](Home)
-* [[Contexto y Objetivos](https://chatgpt.com/c/Contexto-y-Objetivos)](Contexto-y-Objetivos)
-* [[Análisis del Problema](https://chatgpt.com/c/Analisis-del-Problema)](Analisis-del-Problema)
-* [[Modelo Conceptual](https://chatgpt.com/c/Modelo-Conceptual)](Modelo-Conceptual)
-* [[Casos de Uso](https://chatgpt.com/c/Casos-de-Uso)](Casos-de-Uso)
-* [[Diagrama de Procesos](https://chatgpt.com/c/Diagrama-de-Procesos)](Diagrama-de-Procesos)
-* [[Requerimientos y Experiencia de Usuario](https://chatgpt.com/c/Requerimientos-y-Experiencia-de-Usuario)](Requerimientos-y-Experiencia-de-Usuario)
-* [[Arquitectura y Diseño Técnico](https://chatgpt.com/c/Arquitectura-y-Diseno-Tecnico)](Arquitectura-y-Diseno-Tecnico)
-* [[Responsabilidades e Interacciones](https://chatgpt.com/c/Responsabilidades-e-Interacciones)](Responsabilidades-e-Interacciones)
-* [[Calidad, Seguridad y Gestión](https://chatgpt.com/c/Calidad-Seguridad-y-Gestion)](Calidad-Seguridad-y-Gestion)
-* [[Organización y Cronograma](https://chatgpt.com/c/Organizacion-y-Cronograma)](Organizacion-y-Cronograma)
-* [[Presupuesto y Recursos](https://chatgpt.com/c/Presupuesto-y-Recursos)](Presupuesto-y-Recursos)
-* [[Licenciamiento y Derechos](https://chatgpt.com/c/Licenciamiento-y-Derechos)](Licenciamiento-y-Derechos)
-* [[Referencias](https://chatgpt.com/c/Referencias)](Referencias)
