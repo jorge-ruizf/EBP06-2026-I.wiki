@@ -24,19 +24,19 @@ Para este sprint se contemplan las siguientes funcionalidades:
 
 ## Estructura de la wiki
 
-* **[[Contexto y Objetivos](https://chatgpt.com/c/Contexto-y-Objetivos)](Contexto-y-Objetivos)**
-* **[[Análisis del Problema](https://chatgpt.com/c/Analisis-del-Problema)](Analisis-del-Problema)**
-* **[[Modelo Conceptual](https://chatgpt.com/c/Modelo-Conceptual)](Modelo-Conceptual)**
-* **[[Casos de Uso](https://chatgpt.com/c/Casos-de-Uso)](Casos-de-Uso)**
-* **[[Diagrama de Procesos](https://chatgpt.com/c/Diagrama-de-Procesos)](Diagrama-de-Procesos)**
-* **[[Requerimientos y Experiencia de Usuario](https://chatgpt.com/c/Requerimientos-y-Experiencia-de-Usuario)](Requerimientos-y-Experiencia-de-Usuario)**
-* **[[Arquitectura y Diseño Técnico](https://chatgpt.com/c/Arquitectura-y-Diseno-Tecnico)](Arquitectura-y-Diseno-Tecnico)**
-* **[[Responsabilidades e Interacciones](https://chatgpt.com/c/Responsabilidades-e-Interacciones)](Responsabilidades-e-Interacciones)**
-* **[[Calidad, Seguridad y Gestión](https://chatgpt.com/c/Calidad-Seguridad-y-Gestion)](Calidad-Seguridad-y-Gestion)**
-* **[[Organización y Cronograma](https://chatgpt.com/c/Organizacion-y-Cronograma)](Organizacion-y-Cronograma)**
-* **[[Presupuesto y Recursos](https://chatgpt.com/c/Presupuesto-y-Recursos)](Presupuesto-y-Recursos)**
-* **[[Licenciamiento y Derechos](https://chatgpt.com/c/Licenciamiento-y-Derechos)](Licenciamiento-y-Derechos)**
-* **[[Referencias](https://chatgpt.com/c/Referencias)](Referencias)**
+* **[[Contexto y Objetivos]]**
+* **[[Análisis del Problema]]*
+* **[[Modelo Conceptual]]**
+* **[[Casos de Uso]]*
+* **[[Diagrama de Procesos]]**
+* **[[Requerimientos y Experiencia de Usuario]]**
+* **[[Arquitectura y Diseño Técnico]]**
+* **[[Responsabilidades e Interacciones]]**
+* **[[Calidad, Seguridad y Gestión]]**
+* **[[Organización y Cronograma]]**
+* **[[Presupuesto y Recursos]]**
+* **[[Licenciamiento y Derechos]]**
+* **[[Referencias]]**
 
 ## Resumen del contenido
 
