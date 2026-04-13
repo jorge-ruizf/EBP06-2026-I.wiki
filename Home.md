@@ -26,9 +26,6 @@ Para este sprint se contemplan las siguientes funcionalidades:
 
 * **[[Contexto y Objetivos]]**
 * **[[Análisis del Problema]]**
-* **[[Modelo Conceptual]]**
-* **[[Casos de Uso]]**
-* **[[Diagrama de Procesos]]**
 * **[[Requerimientos y Experiencia de Usuario]]**
 * **[[Arquitectura y Diseño Técnico]]**
 * **[[Responsabilidades e Interacciones]]**
