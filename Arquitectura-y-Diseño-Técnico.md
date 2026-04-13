@@ -1,5 +1,3 @@
-## 4. Diseño Técnico y Arquitectura
-
 # Diseño Técnico y Arquitectura
 
 ## 4.1 Arquitectura del sistema
