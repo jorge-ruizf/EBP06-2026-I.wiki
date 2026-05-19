@@ -4,7 +4,11 @@
 
 El sistema se implementará bajo una arquitectura en capas utilizando **Spring Boot** como framework principal y **PostgreSQL** como sistema de gestión de base de datos.
 
-<img width="1041" height="686" alt="arquitectura" src="https://github.com/user-attachments/assets/14eae58a-b710-4db0-bd40-54e37158d153" />
+<img width="1057" height="672" alt="Diagrama de Despliegue" src="https://github.com/user-attachments/assets/be572a4f-18b9-416c-b289-67e27e4e2694" />
+
+El diagrama representa la infraestructura de la aplicación desplegada mediante Docker Engine sobre una máquina host. La arquitectura está compuesta por tres contenedores principales: _EBP06_frontend_, encargado de servir la aplicación web mediante Nginx y el frontend construido con Vite, expuesto al cliente a través del puerto HTTP:3000; _ebp06_backend_, que ejecuta la lógica de negocio y la API REST desarrollada con Spring Boot 3.2.3 y Java 17 sobre el puerto HTTP:8080; y ebp06_db, correspondiente a una instancia de PostgreSQL 15, cuya información se almacena persistentemente en el volumen _ebp06_data_.
+
+El flujo de comunicación se realiza de manera que el cliente web accede inicialmente al frontend mediante HTTP:3000, y este se encarga de consumir la API del backend a través de HTTP:8080. Finalmente, el backend establece comunicación con la base de datos mediante JDBC:5432 para la gestión y persistencia de la información.
 
 ### Capas principales
 
@@ -78,37 +82,28 @@ El diseño estático se basa en el modelo conceptual definido previamente y se t
 
 El diseño dinámico describe cómo interactúan los componentes del sistema en tiempo de ejecución.
 
-### 4.3.1 Secuencia de registro de usuario
+### 4.3.1 Diagrama caja negra (Autenticación)
 
-1. El usuario envía datos de registro.
-2. El Controller recibe la solicitud.
-3. El Service valida los datos.
-4. El Repository guarda el usuario.
-5. Se retorna una respuesta de éxito.
+<img width="381" height="327" alt="caja-negra" src="https://github.com/user-attachments/assets/03514ead-ca32-4990-b757-f59f15aa61b3" />
 
-### 4.3.2 Secuencia de registro de transacción
+El diagrama representa la interacción externa entre el usuario y el sistema financiero durante el proceso de autenticación.
 
-1. El usuario autenticado envía datos de ingreso o gasto.
-2. El Controller recibe la solicitud.
-3. El Service valida datos (monto, categoría, tipo).
-4. El Repository guarda la transacción.
-5. Se retorna confirmación.
+El usuario envía sus credenciales de acceso al sistema mediante una solicitud de inicio de sesión. Posteriormente, el sistema valida la información ingresada y genera un token JWT que es retornado junto con la información básica del usuario autenticado.
 
-### 4.3.3 Secuencia de consulta de balance
+El diagrama muestra únicamente la comunicación observable entre el actor y el sistema, sin exponer detalles internos de implementación.
 
-1. El usuario solicita su balance.
-2. El Controller recibe la petición.
-3. El Service consulta las transacciones.
-4. Se calcula el balance (ingresos - gastos).
-5. Se retorna el resultado.
+### 4.3.2 Diagrama caja blanca (Autenticación)
 
-### 4.3.4 Secuencia de autenticación
+<img width="993" height="451" alt="caja-blanca" src="https://github.com/user-attachments/assets/06da61db-8c1d-4caf-b766-2c35bbabf3f8" />
 
-1. El usuario envía credenciales.
-2. El Controller recibe la solicitud.
-3. El Service valida usuario y contraseña.
-4. Se genera token o sesión.
-5. Se retorna acceso autorizado.
+El diagrama de secuencia de caja blanca representa la colaboración interna entre los objetos involucrados en el proceso de autenticación del sistema.
+
+El flujo inicia cuando el usuario envía sus credenciales al AuthController. El controlador consulta el usuario mediante UserLookup utilizando el nombre de usuario ingresado.
+
+Posteriormente, el controlador utiliza PasswordEncoder para validar la contraseña proporcionada contra la contraseña almacenada de forma segura.
+
+Si las credenciales son válidas, el AuthController solicita a JwtService la generación de un token JWT asociado al usuario autenticado.
+Finalmente, el token generado y la información básica del usuario son retornados como respuesta al cliente.
 
 ---
 
