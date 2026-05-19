@@ -102,32 +102,72 @@ El dominio del sprint está compuesto por las entidades Rol, Usuario, Sesión, T
 
 ## 2.7 Casos de uso
 
-Actores principales:
+Con el objetivo de mejorar la legibilidad y organización del modelo UML, los casos de uso del sistema fueron divididos en dos diagramas independientes según el estado de autenticación del usuario.
 
-* Usuario
-* Sistema de autenticación
-* Sistema de finanzas personales
+Esta separación permite:
 
-Casos de uso del sprint:
+* Representar de forma más clara las responsabilidades del sistema
+* Reducir la complejidad visual del diagrama
+* Facilitar la identificación de permisos y funcionalidades disponibles
 
-* Registrarse
-* Iniciar sesión
-* Recuperar contraseña
-* Ver perfil
-* Editar perfil
-* Crear categoría
-* Listar categorías
-* Registrar ingreso
-* Registrar gasto
-* Consultar historial de transacciones
-* Definir presupuesto mensual
-* Consultar balance
-* Generar reporte de gastos
+Por esta razón, se construyeron:
+
+1. Un diagrama de casos de uso para usuarios no autenticados.
+2. Un diagrama para usuarios autenticados.
+
+********Diagrama de casos de uso - Usuario no autenticado********
+
+<img width="376" height="371" alt="Diagrama de casos de uso-Sin autenticar" src="https://github.com/user-attachments/assets/6cffd883-6c5c-4f01-82e9-eab95bc9b1c6" />
+
+Este diagrama representa las funcionalidades disponibles para cualquier usuario que aún no ha iniciado sesión en el sistema.
+Las funcionalidades modeladas corresponden al módulo de autenticación y acceso, permitiendo:
+* Registrarse en la plataforma.
+* Iniciar sesión.
+* Recuperar credenciales de acceso.
+El actor principal es el Usuario, quien interactúa directamente con el sistema para obtener acceso a las funcionalidades financieras de la aplicación.
+
+********Diagrama de casos de uso - Usuario autenticado********
+
+<img width="699" height="636" alt="Diagrama de casos de uso-Autenticado" src="https://github.com/user-attachments/assets/6a391910-2e18-4440-9d06-8f2239546f83" />
+
+Este diagrama representa las funcionalidades disponibles para usuarios que ya han iniciado sesión en el sistema de finanzas personales.
+El actor principal es el Usuario autenticado, quién puede acceder a módulos relacionados con:
+* Administración de perfil.
+* Gestión de categorías.
+* Registro de transacciones.
+* Control presupuestal.
+* Consulta de balances.
+* Generación de reportes financieros.
+El diagrama incorpora relaciones ____include____ y ____extend____ para representar dependencias obligatorias y comportamientos opcionales dentro del flujo del sistema.
+
+Por ejemplo:
+
+El caso de uso Registrar gasto incluye obligatoriamente el proceso Evaluar presupuesto, ya que el sistema debe verificar automáticamente el estado presupuestal después de registrar un gasto.
+
+Adicionalmente, el caso Generar alerta financiera extiende la evaluación presupuestal, debido a que únicamente ocurre cuando se exceden los límites definidos por el usuario.
+
+Asimismo:
+
+La generación de reportes reutiliza información del historial de transacciones y balances financieros, y la definición de presupuestos requiere consultar previamente las categorías existentes.
+
+La organización del diagrama refleja la arquitectura modular implementada en el sistema y evidencia la separación de responsabilidades entre los distintos componentes de la aplicación.
 
 ## 2.8 Diagrama de procesos
 
-El flujo del proceso inicia cuando el usuario accede a la aplicación. Si no tiene cuenta, se registra. Si ya tiene cuenta, inicia sesión. Luego puede registrar transacciones, crear categorías, definir presupuestos y consultar su información financiera. El sistema valida los datos, almacena la información y genera cálculos como balance y reportes. Finalmente, el usuario puede cerrar sesión de forma segura.
+<img width="1406" height="768" alt="Aplicacion_Gestion_Financiera" src="https://github.com/user-attachments/assets/53698ffa-9484-4fb1-b5fd-f78e0d221eb8" />
 
-<img width="1095" height="515" alt="procesos" src="https://github.com/user-attachments/assets/97290153-e261-4ee2-b1ea-e37db14474be" />
 
-[link diagrama procesos](https://drive.google.com/drive/folders/1z7y1-CxIa047_UNMNCoHWxvMEJE_voya)
+[link diagrama procesos](https://drive.google.com/file/d/1dQStLSEBIu_9A2z9h9duSWh3lN2vBrBH/view?usp=sharing)
+
+El flujo del proceso inicia cuando el usuario ingresa a la aplicación y se le presenta el menú de inicio de sesión. En este punto, el usuario decide si desea continuar utilizando la aplicación. Si no desea hacerlo, el proceso finaliza. En caso de continuar, el sistema verifica si el usuario ya se encuentra registrado. Si no posee una cuenta, debe ingresar sus datos de registro, los cuales son analizados y validados por el sistema. Cuando la información es correcta, los datos son almacenados en la base de datos; de lo contrario, el sistema muestra los errores de validación para que el usuario los corrija y vuelva a intentarlo.
+
+Si el usuario ya se encuentra registrado, procede a ingresar su correo y contraseña. El sistema consulta la información almacenada en la base de datos y compara las credenciales ingresadas con las registradas. Si las credenciales no son válidas, el sistema genera y muestra un mensaje de error para informar el problema. Cuando la autenticación es exitosa, el sistema crea un registro de sesión activa, permitiendo al usuario acceder al menú principal de la aplicación.
+
+Una vez dentro del sistema, el usuario puede interactuar con las operaciones principales disponibles. Desde el menú principal, el usuario selecciona la opción que desea ejecutar dentro del sistema. Entre las funcionalidades representadas en el diagrama se encuentran la gestión de transacciones, la gestión de presupuestos, la gestión del perfil y la consulta de información financiera para análisis.
+
+En la gestión de transacciones, el usuario puede registrar y administrar movimientos financieros relacionados con ingresos y gastos. De igual manera, el módulo de presupuestos permite organizar y controlar límites de gasto según las necesidades del usuario. El sistema también ofrece funcionalidades para gestionar la información del perfil y consultar información financiera mediante procesos de análisis y visualización de datos.
+
+Después de realizar cualquiera de estas operaciones, el sistema consulta si el usuario desea efectuar otra acción. Si la respuesta es afirmativa, el flujo retorna nuevamente al menú de operaciones principales para continuar utilizando las funcionalidades del sistema. En caso contrario, el usuario puede cerrar sesión de manera segura. Cuando esto ocurre, el sistema desactiva el registro de sesión activa y finaliza la interacción con la aplicación.
+
+En conjunto, el diagrama representa el flujo general de funcionamiento de la aplicación de gestión financiera, mostrando cómo el sistema administra los procesos de autenticación, validación de información, control de sesiones y acceso a las principales funcionalidades relacionadas con la administración y consulta de información financiera personal.
+
