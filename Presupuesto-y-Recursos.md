@@ -1,4 +1,4 @@
-#Presupuesto y Recursos
+# Presupuesto y Recursos
 
 | RUBROS                    | Recursos Propios | Otras fuentes (indique cuáles) | TOTAL       |
 |----------------------------|------------------|--------------------------------|-------------|
