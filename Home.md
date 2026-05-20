@@ -35,16 +35,18 @@ Para este sprint se contemplan las siguientes funcionalidades:
 * **[[Licenciamiento y Derechos]]**
 * **[[Referencias]]**
 
-## Resumen del contenido
+## Resumen Ejecutivo
 
-Esta wiki documenta el proyecto desde su contexto inicial hasta sus decisiones de diseño y gestión. Incluye:
+La presente wiki corresponde al análisis y diseño del Sistema de Gestión Financiera Personal, desarrollado por el equipo EBP06 en el marco del programa Fábrica Escuela de la Universidad de Antioquia. El proyecto nace de una necesidad real y cotidiana: la mayoría de las personas administran su dinero de forma intuitiva y desordenada, sin un registro claro de sus ingresos y gastos, lo que les impide comprender en qué utilizan sus recursos, cuánto pueden ahorrar y si están cumpliendo sus metas financieras.
 
-* el problema identificado y su análisis sistémico;
-* el modelo conceptual del dominio;
-* las historias de usuario y requerimientos del sprint;
-* la arquitectura del sistema y el diseño técnico;
-* estrategias de calidad, pruebas, seguridad y licenciamiento;
-* la organización general del proyecto.
+La solución propuesta es una aplicación web de finanzas personales que permite al usuario centralizar, organizar y analizar su información financiera desde un único punto de acceso. El sistema cubre el ciclo completo de gestión financiera personal: desde el registro de transacciones hasta la generación de reportes y recomendaciones básicas sobre hábitos de gasto. Para lograrlo se implementaron módulos de autenticación, gestión de categorías, presupuesto mensual, historial de transacciones, consulta de balance y análisis de comportamiento financiero.
+
+Técnicamente, el sistema adopta una arquitectura de tres capas desplegada en contenedores Docker: un frontend construido con Vite y servido por Nginx, un backend desarrollado en Spring Boot 3.2.3 con Java 17 que expone una API REST con autenticación JWT, y una base de datos PostgreSQL 15 con migraciones gestionadas por Flyway. Esta arquitectura garantiza separación de responsabilidades, escalabilidad y portabilidad entre entornos.
+
+El diseño aplica patrones GRASP (Controller, Information Expert, Pure Fabrication, Low Coupling, High Cohesion) y patrones GoF (Factory Method, Facade, Strategy), resultando en una arquitectura modular y extensible. Se identificaron y corrigieron antipatrones como God Class, Magic Numbers y Anemic Domain Model, y se definió una deuda técnica conocida con estrategias de mejora futura.
+
+La planificación se organiza en tres sprints iterativos con un presupuesto total estimado de $7.330.000 COP, financiado con recursos propios del equipo. El sistema se distribuye bajo licencia MIT y cumple con los principios de la Ley de Protección de Datos Personales (Habeas Data), garantizando la confidencialidad y el tratamiento seguro de la información financiera de los usuarios.
+
 
 ## Guía rápida de uso
 
