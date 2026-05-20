@@ -65,7 +65,28 @@ Desarrollar una aplicación que permita a los usuarios registrar, organizar, ana
 
 ### Alcance del módulo
 
-El módulo principal cubrirá la gestión básica de finanzas personales. Incluye funciones de captura, consulta y análisis de datos financieros. No contempla, en esta versión inicial, integración directa con bancos, sincronización automática con cuentas externas ni servicios financieros avanzados.
+El alcance define con precisión los límites funcionales del sistema para esta versión inicial. Esta claridad es fundamental para gestionar expectativas y evitar el crecimiento no controlado del proyecto.
+
+**Lo que el sistema SÍ incluye en esta versión:**
+* Registro de ingresos: creación, edición y eliminación de ingresos con descripción, monto, fecha y categoría.
+* Registro de gastos: creación, edición y eliminación de gastos con descripción, monto, fecha y categoría.
+* Gestión de categorías: el usuario puede crear, editar y eliminar sus propias categorías para clasificar transacciones.
+* Presupuesto mensual: definición de límite de gasto por categoría y mes, con evaluación automática al registrar un gasto.
+* Alertas financieras: notificación al superar el umbral del 80% del presupuesto definido por categoría.
+* Historial de transacciones: consulta de todos los movimientos registrados por el usuario, con opción de filtro por fecha y categoría.
+* Balance financiero: visualización del resultado entre ingresos y gastos en un período determinado.
+* Reporte de gastos e ingresos: generación de reportes básicos sobre el comportamiento financiero del usuario.
+* Gestión de perfil: consulta y edición de los datos del usuario autenticado.
+* Autenticación y seguridad: registro, inicio de sesión, recuperación de contraseña y gestión de sesiones con JWT.
+
+**Lo que el sistema NO incluye en esta versión:**
+* No se contempla integración directa con entidades bancarias ni sincronización automática de movimientos financieros.
+* No se ofrecen servicios financieros regulados como inversiones, créditos o seguros.
+* No se implementa análisis predictivo ni inteligencia artificial para proyección de gastos futuros.
+* No se incluyen funcionalidades multiusuario, grupos familiares ni perfiles compartidos.
+* No se implementan pasarelas de pago ni conexión con sistemas externos de transferencias.
+* No se ofrecen alertas push en dispositivos móviles; las notificaciones son únicamente dentro de la aplicación web.
+
 
 ## 1.4 Visión del producto
 
