@@ -1,5 +1,11 @@
 # Responsabilidades e Interacciones
 
+Durante el diseño e implementación del sistema se utilizaron diversos patrones de diseño con el propósito de distribuir adecuadamente las responsabilidades, reducir el acoplamiento entre componentes y facilitar la evolución futura de la aplicación.
+
+Las evidencias presentadas en las secciones de patrones GRASP y GoF corresponden a ejemplos representativos de su utilización dentro del proyecto. Debido a que el sistema completo contiene un número considerable de clases, interfaces y relaciones, los diagramas y fragmentos mostrados han sido simplificados para resaltar únicamente los elementos involucrados en cada patrón.
+
+Para verificar de manera detallada la implementación y observar todas las relaciones estructurales del sistema, se recomienda consultar el [**Diagrama de Clases**](https://github.com/jorge-ruizf/EBP06-2026-I/wiki/Arquitectura-y-Dise%C3%B1o-T%C3%A9cnico#42-dise%C3%B1o-est%C3%A1tico--diagrama-de-clases), el cual constituye la representación completa de la arquitectura desarrollada.
+
 ## 5.1 Patrones GRASP
 
 ## Patrones GRASP utilizados y justificación
@@ -145,7 +151,7 @@ Esto permitió desarrollar una arquitectura más modular, mantenible y escalable
 
 ## 5.2 Patrones GoF
 
-##Aplicación de patrones GoF en el sistema
+## Aplicación de patrones GoF en el sistema
 
 La aplicación implementa distintos patrones GoF con el objetivo de mejorar la modularidad, mantenibilidad, extensibilidad y organización del sistema financiero desarrollado en Spring Boot.
 
@@ -163,7 +169,7 @@ Su propósito es encapsular la creación de objetos _Transaction_, centralizando
 
 Inicialmente, el servicio construía directamente las transacciones:
 
-<img width="311" height="184" alt="factory-antes" src="https://github.com/user-attachments/assets/2522ddb7-b711-449c-8d24-ccf24679db56" />
+<img width="311" height="184" alt="Diagrama sin Factory Method" src="https://github.com/user-attachments/assets/debc0869-c0c4-4b63-9cc6-317464c180fd" />
 
 El servicio asumía:
 * La lógica de negocio.
@@ -178,7 +184,7 @@ Esto aumentaba:
 
 Con la implementación del patrón:
 
-<img width="431" height="336" alt="factory-despues" src="https://github.com/user-attachments/assets/8d68f677-f37d-4a8a-b998-32d5f357448c" />
+<img width="451" height="604" alt="Diagrama con Factory Method" src="https://github.com/user-attachments/assets/24bdf057-6109-4d06-9365-51bccc4fba9a" />
 
 Ahora el servicio delega la construcción del objeto a la fábrica(_TransactionFactory_)
 
@@ -199,7 +205,7 @@ Su propósito es encapsular y simplificar el flujo de registro de gastos, oculta
 
 Inicialmente el controlador gestionaba directamente múltiples servicios:
 
-<img width="692" height="254" alt="facade-antes" src="https://github.com/user-attachments/assets/fc526916-e64e-455a-9efd-2caa26b576e3" />
+<img width="856" height="374" alt="Antes de facade" src="https://github.com/user-attachments/assets/42ef26ba-81af-4b9b-aaa8-026ac9411ad3" />
 
 El controlador debía:
 * Registrar el gasto.
@@ -215,7 +221,7 @@ Esto generaba:
 
 Con la implementación del patrón:
 
-<img width="701" height="551" alt="facade-despues" src="https://github.com/user-attachments/assets/33926305-0865-487a-8906-9834183e3da9" />
+<img width="842" height="604" alt="Diagrama con Facade" src="https://github.com/user-attachments/assets/07aa3ce6-4ee3-40fd-8818-d49aa4be26bb" />
 
 El controlador únicamente interactúa con la fachada, y esta coordina internamente:
 * Persistencia del gasto.
@@ -238,13 +244,13 @@ Las clases involucradas son: _TransactionStrategy_, _IncomeStrategy_, _ExpenseSt
 
 Inicialmente, el sistema gestionaba ingresos mediante llamadas directos a distintos métodos:
 
-<img width="311" height="114" alt="strategy-antes" src="https://github.com/user-attachments/assets/f681fd21-6774-429d-827b-ca0ce414b762" />
+<img width="311" height="114" alt="Diagrama sin Strategy" src="https://github.com/user-attachments/assets/a60159c1-6930-4068-ad13-1ab7e6e5e90c" />
 
 #### Modelo después de aplicar Strategy
 
 Con la implementación del patrón:
 
-<img width="582" height="561" alt="strategy-despues" src="https://github.com/user-attachments/assets/c6bb8e34-3cc9-4153-9afc-415a4bbcc6d5" />
+<img width="717" height="823" alt="Diagrama con Strategy" src="https://github.com/user-attachments/assets/471a752a-2921-4b3f-97bd-1cc7661b2dfb" />
 
 El _TransactionProcessor_ selecciona dinámicamente la estrategia adecuada dependiendo del tipo de transacción.
 
