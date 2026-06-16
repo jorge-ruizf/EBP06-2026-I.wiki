@@ -96,9 +96,27 @@ MExp queda como una variable de apoyo, importante para usabilidad, pero con meno
 
 ## 2.6 Modelo conceptual (dominio)
 
-El dominio del sprint está compuesto por las entidades Rol, Usuario, Sesión, Token de recuperación, Categoría, Transacción y Presupuesto. El Usuario se autentica en el sistema, puede recuperar su contraseña, registrar ingresos y gastos, clasificar transacciones por categorías y definir presupuestos mensuales. Las categorías permiten organizar los movimientos financieros, mientras que los presupuestos soportan el control del gasto por periodo.
+<img width="1313" height="951" alt="image30" src="https://github.com/user-attachments/assets/ac0be8cb-99dc-4bf1-b500-7ca5d2e537b5" />
 
-<img width="1144" height="913" alt="modelo_db" src="https://github.com/user-attachments/assets/3b45c9bd-756f-45c4-b8e5-b473a03ea60f" />
+El diagrama Entidad–Relación (ER) representa gráficamente los conceptos centrales del dominio de la aplicación de gestión financiera personal, así como sus atributos y relaciones. Su propósito es proporcionar una visión clara y compartida de la estructura de datos, permitiendo establecer un lenguaje común entre los miembros del equipo durante las etapas de análisis, diseño e implementación.
+### **Entidades principales**
+* **user:** representa a los usuarios del sistema. Contiene información básica como nombre de usuario, correo electrónico, contraseña, nombre completo, moneda preferida y rol. Además, incluye atributos relacionados con la seguridad, como intentos fallidos de cambio de contraseña y bloqueo temporal de la cuenta.
+* **user_sessions:** almacena las sesiones activas o históricas de cada usuario, registrando el token de autenticación, dispositivo utilizado, dirección IP y fecha de última actividad. Existe una relación de uno a muchos entre user y user_sessions, ya que un usuario puede tener múltiples sesiones.
+* **transaction:** registra los movimientos financieros realizados por los usuarios. Cada transacción posee una fecha, monto, descripción y tipo (ingreso o gasto). Cada transacción pertenece a un usuario y a una categoría específica.
+* **category:** permite clasificar las transacciones, presupuestos y alertas. Incluye atributos como nombre, tipo y estado. Un usuario puede crear y administrar múltiples categorías.
+* **budget:** representa los presupuestos definidos por los usuarios para controlar sus gastos. Cada presupuesto está asociado a una categoría específica e incluye un nombre, límite monetario, mes y año de vigencia.
+* **alert:** almacena las alertas generadas por el sistema cuando se alcanzan determinados porcentajes de consumo del presupuesto. Cada alerta se vincula con un usuario y una categoría.
+* **achievement:** contiene la definición de los logros disponibles en el sistema, incluyendo código, nombre y descripción.
+* **user_achievement:** actúa como entidad asociativa entre usuarios y logros, permitiendo registrar qué logros ha desbloqueado cada usuario y la fecha en que fueron obtenidos.
+### **Relaciones principales**
+* Un usuario puede tener múltiples sesiones, transacciones, presupuestos, alertas y logros obtenidos.
+* Una categoría puede estar asociada a múltiples transacciones, presupuestos y alertas.
+* Un logro puede ser obtenido por varios usuarios, mientras que un usuario puede obtener múltiples logros, generando una relación muchos a muchos resuelta mediante la entidad user_achievement.
+* Cada transacción, presupuesto y alerta pertenece a un único usuario y a una única categoría.
+### **Consideraciones de diseño**
+Durante el análisis inicial se contempló la incorporación de una tabla denominada recovery_token, destinada a gestionar los tokens para la recuperación de contraseñas. Sin embargo, debido a dificultades surgidas durante la implementación y considerando que su funcionalidad podía resolverse mediante otros mecanismos de autenticación y seguridad, se decidió omitir esta tabla del modelo de base de datos final. Esta decisión permitió simplificar el diseño sin afectar los requerimientos funcionales principales del sistema.
+En conjunto, el modelo ER refleja las entidades esenciales para la gestión de usuarios, transacciones financieras, presupuestos, alertas y logros, proporcionando una base sólida para la implementación de la base de datos y el desarrollo de la aplicación.
+
 
 ## 2.7 Casos de uso
 
