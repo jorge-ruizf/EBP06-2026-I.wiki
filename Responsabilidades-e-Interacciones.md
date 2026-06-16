@@ -8,7 +8,7 @@ Para verificar de manera detallada la implementación y observar todas las relac
 
 ## 5.1 Patrones GRASP
 
-Los patrones GRASP (General Responsibility Assignment Software Patterns) constituyen un conjunto de principios orientados a la correcta asignación de responsabilidades dentro de sistemas orientados a objetos. Su aplicación permite mejorar la cohesión, reducir el acoplamiento y favorecer la mantenibilidad de la arquitectura de software (Larman, 2004). 
+Los patrones GRASP (General Responsibility Assignment Software Patterns) constituyen un conjunto de principios orientados a la correcta asignación de responsabilidades dentro de sistemas orientados a objetos. Su aplicación permite mejorar la cohesión, reducir el acoplamiento y favorecer la mantenibilidad de la arquitectura de software (_Larman, 2004_). 
 
 ## Patrones GRASP utilizados y justificación
 
@@ -153,7 +153,7 @@ Esto permitió desarrollar una arquitectura más modular, mantenible y escalable
 
 ## 5.2 Patrones GoF
 
-Los patrones de diseño GoF (Gang of Four) representan soluciones reutilizables para problemas recurrentes de diseño de software orientado a objetos. Su utilización facilita la extensibilidad, reutilización y mantenibilidad de los sistemas mediante la aplicación de estructuras de diseño ampliamente reconocidas en la ingeniería de software (Gamma, Helm, Johnson & Vlissides, 1994). 
+Los patrones de diseño GoF (Gang of Four) representan soluciones reutilizables para problemas recurrentes de diseño de software orientado a objetos. Su utilización facilita la extensibilidad, reutilización y mantenibilidad de los sistemas mediante la aplicación de estructuras de diseño ampliamente reconocidas en la ingeniería de software (_Gamma, Helm, Johnson & Vlissides, 1994_). 
 
 ## Aplicación de patrones GoF en el sistema
 
