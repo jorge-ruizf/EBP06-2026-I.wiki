@@ -37,15 +37,22 @@ Para este sprint se contemplan las siguientes funcionalidades:
 
 ## Resumen Ejecutivo
 
-La presente wiki corresponde al análisis y diseño del Sistema de Gestión Financiera Personal, desarrollado por el equipo EBP06 en el marco del programa Fábrica Escuela de la Universidad de Antioquia. El proyecto nace de una necesidad real y cotidiana: la mayoría de las personas administran su dinero de forma intuitiva y desordenada, sin un registro claro de sus ingresos y gastos, lo que les impide comprender en qué utilizan sus recursos, cuánto pueden ahorrar y si están cumpliendo sus metas financieras.
+El presente documento describe el diseño y la arquitectura de una Aplicación de Gestión Financiera Personal desarrollada bajo una arquitectura multicapa utilizando Spring Boot, con el propósito de permitir a los usuarios registrar y administrar sus ingresos, gastos, presupuestos y logros financieros de manera segura y organizada.
 
-La solución propuesta es una aplicación web de finanzas personales que permite al usuario centralizar, organizar y analizar su información financiera desde un único punto de acceso. El sistema cubre el ciclo completo de gestión financiera personal: desde el registro de transacciones hasta la generación de reportes y recomendaciones básicas sobre hábitos de gasto. Para lograrlo se implementaron módulos de autenticación, gestión de categorías, presupuesto mensual, historial de transacciones, consulta de balance y análisis de comportamiento financiero.
+Durante el desarrollo se aplicaron principios de ingeniería de software orientados a la modularidad, mantenibilidad y escalabilidad del sistema. 
 
-Técnicamente, el sistema adopta una arquitectura de tres capas desplegada en contenedores Docker: un frontend construido con Vite y servido por Nginx, un backend desarrollado en Spring Boot 3.2.3 con Java 17 que expone una API REST con autenticación JWT, y una base de datos PostgreSQL 15 con migraciones gestionadas por Flyway. Esta arquitectura garantiza separación de responsabilidades, escalabilidad y portabilidad entre entornos.
+Para ello se realizó un proceso de análisis y diseño basado en diagramas UML, incluyendo diagramas de casos de uso, diagramas de clases y diagramas de secuencia de caja negra y caja blanca, los cuales permitieron modelar tanto las interacciones externas del usuario con el sistema como la colaboración interna entre sus componentes.
 
-El diseño aplica patrones GRASP (Controller, Information Expert, Pure Fabrication, Low Coupling, High Cohesion) y patrones GoF (Factory Method, Facade, Strategy), resultando en una arquitectura modular y extensible. Se identificaron y corrigieron antipatrones como God Class, Magic Numbers y Anemic Domain Model, y se definió una deuda técnica conocida con estrategias de mejora futura.
+El sistema implementa funcionalidades fundamentales para la gestión financiera personal, entre las que se encuentran el registro de ingresos y gastos, la consulta de balances, la generación de reportes financieros, la administración de presupuestos, la obtención de recomendaciones financieras, la gestión del perfil de usuario, la autenticación mediante JWT, la recuperación y actualización de contraseñas, así como un sistema de logros orientado a incentivar hábitos financieros saludables.
 
-La planificación se organiza en tres sprints iterativos con un presupuesto total estimado de $7.330.000 COP, financiado con recursos propios del equipo. El sistema se distribuye bajo licencia MIT y cumple con los principios de la Ley de Protección de Datos Personales (Habeas Data), garantizando la confidencialidad y el tratamiento seguro de la información financiera de los usuarios.
+Con el objetivo de garantizar una adecuada distribución de responsabilidades, se aplicaron diversos patrones GRASP, destacando Controller, Information Expert, Pure Fabrication, Low Coupling y High Cohesion. Estos patrones permitieron definir una arquitectura con responsabilidades claramente delimitadas, reduciendo el acoplamiento entre componentes y favoreciendo la cohesión de las clases involucradas.
+
+Adicionalmente, se incorporaron patrones de diseño GoF pertenecientes a diferentes categorías. Se implementó Factory Method para centralizar la creación de transacciones, Facade para encapsular procesos complejos asociados al registro de gastos y Strategy para gestionar comportamientos específicos según el tipo de transacción procesada. La aplicación de estos patrones contribuyó a mejorar la extensibilidad, reutilización y mantenibilidad del sistema.
+
+La documentación también presenta el diseño dinámico mediante diagramas de secuencia para las principales funcionalidades del sistema. Cada funcionalidad fue modelada mediante diagramas de caja negra, que representan la interacción observable entre el usuario y el sistema, y diagramas de caja blanca, que describen el flujo interno de mensajes entre controladores, servicios, repositorios y demás componentes involucrados en la ejecución de cada proceso.
+
+Finalmente, el proyecto evidencia la aplicación práctica de conceptos de arquitectura de software, modelado UML y patrones de diseño reconocidos en la industria, dando como resultado una solución estructurada, escalable y alineada con buenas prácticas de desarrollo de software para aplicaciones empresariales.
+
 
 
 ## Guía rápida de uso
